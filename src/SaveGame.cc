@@ -502,13 +502,18 @@ ZkByte* ZkSaveState_getGuildAttitudes(ZkSaveState* slf, ZkSize* dimension) {
 	ZKC_TRACE_FN();
 	ZKC_CHECK_NULL(slf);
 
-	*dimension = 42;
-	return reinterpret_cast<ZkByte*>(slf->guild_attitudes);
+	*dimension = slf->guild_count;
+	return reinterpret_cast<ZkByte*>(slf->guild_attitudes.data());
 }
 void ZkSaveState_setGuildAttitudes(ZkSaveState* slf, ZkByte* attitudes, ZkSize dimension) {
 	ZKC_TRACE_FN();
 	ZKC_CHECK_NULLV(slf, attitudes);
 
-	dimension = dimension > 42 ? 42 : dimension;
-	memcpy(slf->guild_attitudes, attitudes, dimension * dimension);
+	// The table keeps the size of the game version; a table of another size is copied row by row.
+	ZkSize count = slf->guild_count;
+	ZkSize copied = dimension > count ? count : dimension;
+
+	for (ZkSize row = 0; row < copied; ++row) {
+		memcpy(slf->guild_attitudes.data() + row * count, attitudes + row * dimension, copied);
+	}
 }
