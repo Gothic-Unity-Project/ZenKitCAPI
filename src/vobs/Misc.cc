@@ -1342,7 +1342,7 @@ void ZkNpc_setAiVars(ZkNpc const* slf, int const* vars, ZkSize len) {
 		ZKC_LOG_WARN("ZkNpc_setAiVars(): too many aivars provided. truncating to 100 elements");
 		len = zenkit::VNpc::aivar_count;
 	}
-	
+
 	memcpy(SLF->aivar, vars, len * sizeof(*SLF->aivar));
 }
 
