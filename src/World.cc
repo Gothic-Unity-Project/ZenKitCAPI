@@ -316,12 +316,12 @@ void ZkCutscenePlayer_setLastProcessHour(ZkCutscenePlayer* slf, int32_t val) {
 	SLF->last_process_hour = val;
 }
 
-ZkSkyController* ZkSkyContoller_new(void) {
+ZkSkyController* ZkSkyController_new(void) {
 	ZKC_TRACE_FN();
 	return new ZkSkyController {std::make_shared<zenkit::SkyController>()};
 }
 
-void ZkSkyContoller_del(ZkSkyController* slf) {
+void ZkSkyController_del(ZkSkyController* slf) {
 	ZKC_TRACE_FN();
 	delete slf;
 }
