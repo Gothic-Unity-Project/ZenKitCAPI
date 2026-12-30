@@ -80,8 +80,8 @@ ZKC_API ZkCutsceneContext* ZkCutscenePlayer_getPlayListItem(ZkCutscenePlayer con
 ZKC_API void ZkCutscenePlayer_setLastProcessDay(ZkCutscenePlayer* slf, int32_t val);
 ZKC_API void ZkCutscenePlayer_setLastProcessHour(ZkCutscenePlayer* slf, int32_t val);
 
-ZKC_API ZkSkyController* ZkSkyContoller_new(void);
-ZKC_API void ZkSkyContoller_del(ZkSkyController* slf);
+ZKC_API ZkSkyController* ZkSkyController_new(void);
+ZKC_API void ZkSkyController_del(ZkSkyController* slf);
 
 ZKC_API float ZkSkyController_getMasterTime(ZkSkyController const* slf);
 ZKC_API float ZkSkyController_getRainWeight(ZkSkyController const* slf);
